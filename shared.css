@@ -8,7 +8,7 @@
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: "BC Novatica";
-  src: url("../homepage/fonts/bc-novatica-cyr/bc-novatica-cyr.otf") format("opentype");
+  src: url("fonts/bc-novatica-cyr/bc-novatica-cyr.otf") format("opentype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "BC Novatica";
-  src: url("../homepage/fonts/bc-novatica-cyr-semibold/bc-novatica-cyr-semibold.otf") format("opentype");
+  src: url("fonts/bc-novatica-cyr-semibold/bc-novatica-cyr-semibold.otf") format("opentype");
   font-style: normal;
   font-weight: 600 700;
   font-display: swap;
