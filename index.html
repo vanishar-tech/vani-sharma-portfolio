@@ -89,6 +89,7 @@
 
     /* ---------- Project cards ---------- */
     .work {
+      scroll-margin-top: 24px;   /* small gap above the cards when scrolled to */
       max-width: var(--page-max);
       margin: 43px auto 0;
       padding: 0 25px;
@@ -195,10 +196,10 @@
 
   <!-- ===== Nav: buttons with placeholder targets (set data-href later) ===== -->
   <nav class="nav" aria-label="Main">
-    <button type="button" class="nav-btn nav__logo" data-href="#">VANI SHARMA</button>
+    <button type="button" class="nav-btn nav__logo" data-href="#top">VANI SHARMA</button>
     <div class="nav__links">
       <button type="button" class="nav-btn" data-href="index.html">About</button>
-      <button type="button" class="nav-btn" data-href="#">Work</button>
+      <button type="button" class="nav-btn" data-href="#work">Work</button>
       <button type="button" class="nav-btn" data-href="#">Sandbox</button>
     </div>
     <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
@@ -225,9 +226,9 @@
     </section>
 
     <!-- ===== Project cards (placeholder hrefs, set later) ===== -->
-    <section class="work" aria-label="Projects">
+    <section class="work" id="work" aria-label="Projects">
 
-      <a class="card card--purple" href="#">
+      <a class="card card--purple" href="Case_studies/ethos_new.html">
         <div class="card__media">
           <img src="assets/ethos-dashboard.png" alt="Ethos clinical dashboard showing a list of patients">
         </div>
@@ -267,7 +268,7 @@
         <p class="card__desc">Identifying user pain points to inform recommended user interface adjustments</p>
       </a>
 
-      <a class="card card--purple" href="#">
+      <a class="card card--purple" href="Case_studies/ethos_old.html">
         <div class="card__media">
           <img src="assets/ethos-navigation.png" alt="Ethos platform alerts view with quick actions">
         </div>
@@ -301,7 +302,7 @@
     <p class="footer__name">Vani Sharma</p>
     <div class="footer__col">
       <a href="#">About</a>
-      <a href="#">UI/UX</a>
+      <a href="#work" class="js-scroll">UI/UX</a>
       <a href="#">Sandbox</a>
     </div>
     <div class="footer__col">
@@ -315,10 +316,31 @@
   <script>
   $(function () {
 
+    /* ---------- Smooth scroll to a spot on this page ---------- */
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function scrollToSpot(hash) {
+      var y = 0;                                  // "#top" = top of the page
+      if (hash !== '#top') {
+        var $t = $(hash);
+        if (!$t.length) return;
+        y = $t.offset().top - 24;                 // small gap above the cards
+      }
+      $('html, body').stop().animate({ scrollTop: y }, reduceMotion ? 0 : 600);
+      window.history.replaceState(null, '', hash === '#top' ? location.pathname : hash);
+    }
+
     /* ---------- Nav buttons: go to data-href once it's set ---------- */
     $('.nav-btn').on('click', function () {
       var href = $(this).data('href');
-      if (href && href !== '#') window.location.href = href;
+      if (!href || href === '#') return;
+      if (href.charAt(0) === '#') scrollToSpot(href);   // same-page spot (Work, VANI SHARMA)
+      else window.location.href = href;
+    });
+
+    /* Footer "UI/UX" scrolls to the project cards too */
+    $('.js-scroll').on('click', function (e) {
+      e.preventDefault();
+      scrollToSpot($(this).attr('href'));
     });
 
     /* ---------- Clouds ---------- */

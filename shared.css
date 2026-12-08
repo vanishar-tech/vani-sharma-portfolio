@@ -2,7 +2,7 @@
    shared.css — styles used on every page of the portfolio
    (fonts, colors, base reset, top nav, tags, footer).
    Link it from a page with the right relative path, e.g.
-   <link rel="stylesheet" href="../shared/shared.css">
+   <link rel="stylesheet" href="../shared.css">  (from a page in Case_studies/)
    ========================================================= */
 
 /* ---------- Fonts ---------- */
