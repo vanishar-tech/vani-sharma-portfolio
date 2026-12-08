@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethos Case Study | Vani Sharma</title>
+
+  <!-- Nav, footer, fonts and colors shared with the homepage -->
+  <link rel="stylesheet" href="../shared/shared.css">
+
+  <style>
+    /* =========================================================
+       Ethos (new) case study — page-only styles
+       Measurements come from the Figma frame "Ethos (new) case study"
+       ========================================================= */
+
+    :root {
+      --col: 776px;          /* width of the content column */
+      --section-gap: 46px;   /* space between section cards */
+      --stick-top: 40px;     /* where the side menu sticks on desktop */
+    }
+
+    /* ---------- Page wrapper (holds the sticky side menu) ---------- */
+    .cs {
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .cs__col {
+      max-width: var(--col);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header (title, hero image, info, objective) ---------- */
+    .cs-header {
+      margin-top: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 0 1.5px;
+    }
+
+    .cs-header__eyebrow {
+      margin: 0;
+      font-size: 20px;
+      line-height: normal;
+    }
+
+    .cs-header__title {
+      margin: 10px 0 0;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .cs-header__image {
+      width: 100%;
+      aspect-ratio: 773 / 474;
+      object-fit: cover;
+      border-radius: 9px 9px 0 0;
+    }
+
+    .info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 75px;
+      margin: 0;
+      padding: 10px 10px 10px 0;
+      font-size: 15px;
+      line-height: normal;
+    }
+
+    .info__item { display: flex; flex-direction: column; gap: 5px; }
+    .info__item:nth-child(1) { width: 153px; }
+    .info__item:nth-child(2) { width: 130px; }
+    .info__item:nth-child(3) { width: 144px; }
+    .info__item:nth-child(4) { width: 104px; }
+    .info dt { font-weight: 700; }
+    .info dd { margin: 0; }
+
+    .objective {
+      background: var(--pink);
+      border-radius: 10px;
+      padding: 15px 10px;
+      font-size: 15px;
+      line-height: normal;
+    }
+    .objective h2 { margin: 0 0 5px; font-size: 15px; font-weight: 700; }
+    .objective p  { margin: 0; }
+
+    /* ---------- Section cards ---------- */
+    .sections {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--section-gap);
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      line-height: normal;
+    }
+
+    .section__label {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .section__lead {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .section p { margin: 0; }
+    .section .muted { color: var(--muted-2); }
+    .section .bold { font-weight: 700; }
+
+    /* Solution: concepts + wireframes */
+    .concepts {
+      background: #eeca7a;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      display: flex;
+      gap: clamp(16px, 5.5vw, 80px);
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .concepts__flow,
+    .concepts__diagram {
+      width: auto;
+      height: min(374px, 44vw);
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .wireframes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 400px));
+      gap: 30px;
+      padding-top: 10px;
+    }
+
+    .wireframes img {
+      width: 100%;
+      height: auto;
+      align-self: start;
+      object-fit: contain;
+      border: 0.5px solid #d6d6d6;
+    }
+
+    /* ---------- Design: switch button ---------- */
+    .switch-row {
+      display: flex;
+      justify-content: flex-end;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px; 
+      padding: 10px 0;
+    }
+
+    .switch-btn {
+      appearance: none;
+      background: var(--pink-btn);
+      border: 1px solid var(--pink-btn);
+      border-radius: 30px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 15px;
+      line-height: normal;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease-in, filter 0.2s ease-in;
+    }
+
+    .switch-btn:hover,
+    .switch-btn:focus-visible {
+      transform: scale(1.05);
+      filter: brightness(0.96);
+      outline: none;
+    }
+
+    /* ---------- Design: hover gallery ---------- */
+    .gallery {
+      background: #eeca7a;
+      min-height: 430px;
+      padding: 40px 40px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      /* gap: clamp(24px, 6vw, 79px); */
+      gap: 20px;
+      transition: opacity 0.18s ease;
+      border-radius: 10px;
+    }
+
+    .gallery.is-fading { opacity: 0; }
+
+    .gallery__thumbs {
+      flex: 0 0 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      transform: translateY(-23px);
+    }
+
+    .thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 105 / 75;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* black 70% cover until hovered / showing */
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .thumb:hover::after,
+    .thumb:focus-visible::after,
+    .thumb.is-active::after { opacity: 0; }
+
+    .thumb:focus-visible { outline: 2px solid var(--pink-btn); outline-offset: 2px; }
+
+    .gallery__stage {
+      flex: 0 1 365px;
+      margin: 0 80px 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;             /* space between the enlarged image and its caption */
+    }
+
+    .gallery__big {
+      width: 144%;
+      max-width: none;
+      height: auto;          /* keep each image's own shape so the caption sits 10px under it */
+      align-self: center;
+    }
+
+    .gallery__caption {
+      width: 144%;
+      max-width: none;
+      align-self: center;
+      font-size: 15px;
+      line-height: normal;
+      text-align: left;
+    }
+
+    @media (min-width: 701px) and (max-width: 760px) {
+      .gallery { gap: 24px; }
+      .gallery__thumbs { transform: translateY(-32px); }
+      .gallery__stage { margin-right: 37px; }
+      .gallery__big, .gallery__caption { width: 120%; }
+    }
+
+    /* ---------- Side menu ---------- */
+    .side-nav {
+      position: absolute;
+      left: max(24px, calc(50% - 575px));   /* 65px from the edge on a 1280 screen */
+      top: 0;                               /* set by JS to line up with the objective card */
+      bottom: 0;
+      width: 140px;
+      pointer-events: none;
+    }
+
+    .side-nav__list {
+      position: sticky;
+      top: var(--stick-top);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      pointer-events: auto;
+    }
+
+    .side-nav__link {
+      display: block;
+      font-size: 20px;
+      line-height: normal;
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.25s ease;
+    }
+
+    .side-nav__link:hover { opacity: 0.85; }
+    .side-nav__link.is-active { opacity: 1; }
+    .side-nav__link:focus-visible { outline: 2px solid var(--pink-btn); outline-offset: 2px; }
+
+    /* ---------- Next project ---------- */
+    .next {
+      margin-top: var(--section-gap);
+      background: #000;
+      color: var(--white);
+      border-radius: 11.7px;
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .next__heading { margin: 0; font-size: 30px; font-weight: 700; line-height: normal; }
+
+    .next__content {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .next__photo {
+      flex: 0 0 58%;                 /* 402 / 692 */
+      aspect-ratio: 402 / 261;
+      background: var(--white);
+      border-radius: 6.8px;
+      overflow: hidden;
+    }
+
+    .next__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .next__text { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+    .next__title { margin: 0; font-size: 20px; font-weight: 700; line-height: normal; }
+    .next__desc  { margin: 7px 0 0; font-size: 20px; line-height: normal; }
+
+    .view-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: normal;
+      text-decoration: none;
+      transition: transform 0.2s ease-in;
+    }
+    .view-btn:hover,
+    .view-btn:focus-visible { transform: scale(1.05); outline: none; }
+
+    .next .tags { color: var(--white); }
+
+    .footer { margin-top: 99px; }
+
+    /* ---------- Tablet & phone: side menu becomes a sticky top bar ---------- */
+    @media (max-width: 1100px) {
+      .side-nav {
+        position: sticky;
+        top: 0;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        z-index: 10;
+        max-width: var(--col);
+        margin: 24px auto 0;
+        background: var(--bg);
+        pointer-events: auto;
+      }
+
+      .side-nav__list {
+        position: static;
+        display: flex;
+        gap: 24px;
+        padding: 12px 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .side-nav__list::-webkit-scrollbar { display: none; }
+
+      .side-nav__link { font-size: 16px; white-space: nowrap; }
+
+      .sections { margin-top: 24px; }
+    }
+
+    @media (max-width: 700px) {
+      .cs { padding: 0 16px; }
+      .cs-header { margin-top: 32px; }
+      .cs-header__title { font-size: 22px; }
+      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+      .info__item:nth-child(n) { width: auto; }
+      .section { padding: 16px; }
+      .section__lead { font-size: 18px; }
+      .concepts { gap: 16px; padding: 6px; }
+      .wireframes { grid-template-columns: 1fr; gap: 16px; padding: 10px 0; }
+      .gallery { gap: 16px; padding: 14px; min-height: 0; }
+      .gallery__thumbs {
+        flex-basis: 64px;
+        gap: 10px;
+        transform: translateY(calc(-67px + 5.3vw));
+      }
+      .gallery__stage { margin: 0; }
+      .gallery__big, .gallery__caption { width: 100%; max-width: 100%; }
+      .gallery__caption { font-size: 14px; }
+      .side-nav__list { gap: 16px; }
+      .side-nav__link { font-size: 15px; }
+      .next { padding: 28px 20px; }
+      .next__heading { font-size: 24px; }
+      .next__content { flex-direction: column; align-items: stretch; gap: 20px; }
+      .next__title, .next__desc { font-size: 18px; }
+      .footer { margin-top: 70px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery, .thumb::after, .side-nav__link, .switch-btn, .view-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top nav (same as homepage) ===== -->
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-btn nav__logo" data-href="../homepage/index.html">VANI SHARMA</button>
+    <div class="nav__links">
+      <button type="button" class="nav-btn" data-href="#">About</button>
+      <button type="button" class="nav-btn" data-href="homepage/index.html">Work</button>
+      <button type="button" class="nav-btn" data-href="#">Sandbox</button>
+    </div>
+    <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
+  </nav>
+
+  <main class="cs" id="case-study">
+
+    <!-- ===== Header ===== -->
+    <header class="cs-header cs__col">
+      <div>
+        <p class="cs-header__eyebrow">ethos</p>
+        <h1 class="cs-header__title">Prototyping a clinical dashboard for research clinics to organize patient recruitment for trial</h1>
+      </div>
+
+      <img class="cs-header__image" src="Ethos_new/Ethos_new.jpg" alt="Ethos All Patients dashboard ranking patients by trial eligibility">
+
+      <dl class="info">
+        <div class="info__item">
+          <dt>Duration</dt>
+          <dd>May 2025 - Aug 2025</dd>
+        </div>
+        <div class="info__item">
+          <dt>Role</dt>
+          <dd>Marketing &amp; Design Intern</dd>
+        </div>
+        <div class="info__item">
+          <dt>Team</dt>
+          <dd>1 CEO<br>1 Product Designer</dd>
+        </div>
+        <div class="info__item">
+          <dt>Skills</dt>
+          <dd>Wireframing<br>UX Design<br>UI Design</dd>
+        </div>
+      </dl>
+
+      <div class="objective" id="objective">
+        <h2>Objective</h2>
+        <p>Turn existing user flows of a new product idea into prototyped hi-fidelity designs to hand off to the engineering team</p>
+      </div>
+    </header>
+
+    <!-- ===== Side menu (sticky) ===== -->
+    <nav class="side-nav" aria-label="Case study sections">
+      <ul class="side-nav__list">
+        <li><a class="side-nav__link is-active" href="#overview">Overview</a></li>
+        <li><a class="side-nav__link" href="#problem">Problem</a></li>
+        <li><a class="side-nav__link" href="#solution">Solution</a></li>
+        <li><a class="side-nav__link" href="#design">Design</a></li>
+        <li><a class="side-nav__link" href="#reflection">Reflection</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== Sections ===== -->
+    <div class="sections cs__col">
+
+      <section class="section" id="overview">
+        <h2 class="section__label">Overview</h2>
+        <p>Ethos is an AI healthcare startup, attempting to adapt their existing LLMs to help research clinics identify and prioritize potential trial patients by likely clinical trial eligibility.</p>
+      </section>
+
+      <section class="section" id="problem">
+        <h2 class="section__label">Problem</h2>
+        <h3 class="section__lead">Patient eligibility is one of the biggest bottlenecks in MASH clinical trials.</h3>
+        <p>Research clinics screen patients that apply to their clinical trials, yet many patients end up not being eligible for trial, even after clinics have spent thousands of dollars on a patient’s screening tests.</p>
+      </section>
+
+      <section class="section" id="solution">
+        <h2 class="section__label">Solution</h2>
+        <h3 class="section__lead">A dashboard that predicts and ranks the likelihood of a patient’s trial eligibility</h3>
+        <p>Ethos’s product can intake a patient’s record and output a ranking of how likely the patient will meet all of the trial’s screenings and requirements. Research clinics can screen high-likelihood patients first, narrowing the patient pool.</p>
+        <p>&nbsp;</p>
+        <p>I turned these concepts:</p>
+
+        <div class="concepts">
+          <img class="concepts__flow" src="Ethos_new/Ethos_new_designs_userflow.png" alt="Conceptual eligibility flow: load protocol rules, for each patient and rule retrieve features, evaluate, store pass or fail, calculate overall eligibility">
+          <img class="concepts__diagram" src="Ethos_new/Ethos_new_designs_userflow2.png" alt="System diagram from clinical trial protocol through the eligibility engine to the recruitment intelligence dashboard">
+        </div>
+
+        <p class="bold">Into these wireframes:</p>
+
+        <div class="wireframes">
+          <img src="Ethos_new/Ethos%20wireframes1.png" alt="Wireframe: protocol list with upload new protocol card">
+          <img src="Ethos_new/Ethos%20wireframes2.png" alt="Wireframe: trial criteria list tagged inclusion and exclusion">
+          <img src="Ethos_new/Ethos%20wireframes3.png" alt="Wireframe: All Patients table with eligibility filters">
+          <img src="Ethos_new/Ethos%20wireframes4.png" alt="Wireframe: patient page with criteria for review">
+        </div>
+      </section>
+
+      <section class="section" id="design">
+        <h2 class="section__label">Design</h2>
+        <div>
+          <p>Hover over the mid-fidelity (or hi-fidelity) designs on the left to project them enlarged on the right</p>
+          <p>&nbsp;</p>
+        </div>
+
+        <div class="switch-row">
+          <p class="muted">Toggle between mid-fidelity and high-fidelity designs</p>
+
+          <button type="button" class="switch-btn" id="fidelity-switch" aria-pressed="false">Switch to Hi-fis</button>
+        </div>
+
+        <div class="gallery" id="gallery" aria-live="polite">
+          <ul class="gallery__thumbs" id="gallery-thumbs"><!-- filled by JS --></ul>
+          <figure class="gallery__stage">
+            <img class="gallery__big" id="gallery-big" src="Ethos_new/Ethos%20midfis%201.png" alt="">
+            <figcaption class="gallery__caption" id="gallery-caption"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="reflection">
+        <h2 class="section__label">Reflection</h2>
+        <h3 class="section__lead">Integrating AI into my design workflow</h3>
+        <p>Working at an AI startup meant product development had to move fast. That also meant that I had to learn how to use AI to speed up the design process while maintaining quality and human-centered work. I learned that Claude AI can help make high-fidelity prototypes at scale to handoff to engineers. But what becomes more important is crafting my designs at the low- and mid-fidelity stages to ensure information doesn’t become overwhelming to users.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Next project ===== -->
+  <div class="cs">
+    <aside class="next cs__col" aria-label="Next project">
+      <h2 class="next__heading">Next Project</h2>
+      <div class="next__content">
+        <div class="next__photo">
+          <img src="../homepage/assets/Memorylook_home.jpg" alt="MEMORYLOOK cafe website homepage">
+        </div>
+        <div class="next__text">
+          <div>
+            <h3 class="next__title">MEMORYLOOK Cafe &amp; Eyewear</h3>
+            <p class="next__desc">Redesigning this Koreatown cafe’s website to align with their brand identity</p>
+          </div>
+          <!-- Placeholder: set href to the MEMORYLOOK case study page when it's ready -->
+          <a class="view-btn" href="#">View Project</a>
+        </div>
+      </div>
+      <ul class="tags">
+        <li class="tag">UI DESIGN</li>
+        <li class="tag">BRAND DESIGN</li>
+        <li class="tag">WEBSITE REDESIGN</li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- ===== Footer (same as homepage) ===== -->
+  <footer class="footer">
+    <p class="footer__name">Vani Sharma</p>
+    <div class="footer__col">
+      <a href="#">About</a>
+      <a href="../homepage/index.html">UI/UX</a>
+      <a href="#">Sandbox</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Let’s Connect!</p>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:vanishar@usc.edu">vanishar@usc.edu</a>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+  $(function () {
+
+    /* ---------- Top nav buttons: go to data-href once it's set ---------- */
+    $('.nav-btn').on('click', function () {
+      var href = $(this).data('href');
+      if (href && href !== '#') window.location.href = href;
+    });
+
+    /* ---------- Placeholder links do nothing for now ---------- */
+    $('a[href="#"]').on('click', function (e) { e.preventDefault(); });
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isDesktop = function () { return window.matchMedia('(min-width: 1101px)').matches; };
+
+    /* =========================================================
+       Side menu
+       ========================================================= */
+    var $cs = $('#case-study');
+    var $sideNav = $('.side-nav');
+    var $links = $('.side-nav__link');
+    var $sections = $links.map(function () { return $($(this).attr('href'))[0]; });
+
+    // Desktop: the menu starts level with the objective card (as in Figma),
+    // then sticks to the top of the screen once you scroll past it.
+    function placeSideNav() {
+      if (isDesktop()) {
+        var top = $('#objective').offset().top - $cs.offset().top + 33;
+        $sideNav.css('top', top + 'px');
+      } else {
+        $sideNav.css('top', '');
+      }
+    }
+
+    function stickyOffset() {
+      return isDesktop() ? 40 : $sideNav.outerHeight() + 16;
+    }
+
+    // Highlight the section you're in (100% opacity), others stay at 60%
+    function updateActive() {
+      var line = $(window).scrollTop() + stickyOffset() + 80;
+      var current = 0;
+      $sections.each(function (i) {
+        if ($(this).offset().top <= line) current = i;
+      });
+      // at the very bottom of the page, the last section is the active one
+      if ($(window).scrollTop() + window.innerHeight >= $(document).height() - 2) {
+        current = $sections.length - 1;
+      }
+      $links.removeClass('is-active').removeAttr('aria-current');
+      $links.eq(current).addClass('is-active').attr('aria-current', 'true');
+    }
+
+    // Click a word to smooth-scroll to its section
+    $links.on('click', function (e) {
+      e.preventDefault();
+      var target = $($(this).attr('href'));
+      var y = target.offset().top - stickyOffset();
+      $('html, body').stop().animate({ scrollTop: y }, reduceMotion ? 0 : 500);
+      history.replaceState(null, '', $(this).attr('href'));
+    });
+
+    placeSideNav();
+    updateActive();
+    $(window).on('resize', function () { placeSideNav(); updateActive(); });
+    $(window).on('load', function () { placeSideNav(); updateActive(); });
+    $(window).on('scroll', updateActive);
+
+    /* =========================================================
+       Design gallery: hover a thumbnail to project it on the right,
+       and switch between mid-fi and hi-fi sets
+       ========================================================= */
+    var GALLERIES = {
+      mid: {
+        button: 'Switch to Hi-fis',
+        images: [
+          { src: 'Ethos_new/Ethos%20midfis%201.png', alt: 'Mid-fidelity protocol page with inclusion and exclusion criteria in two columns',
+            caption: 'Split the “inclusion” and “exclusion” trial criteria into two columns, rather than labeling them with tags, for quicker navigation' },
+          { src: 'Ethos_new/Ethos%20midfis%202.png', alt: 'Mid-fidelity All Patients table',
+            caption: 'List of all patients, with likelihood of eligibility for trial labeled and separated into tabs at the top of the screen' },
+          { src: 'Ethos_new/Ethos%20midfis%203.png', alt: 'Mid-fidelity patient page with criteria for review',
+            caption: 'Individual patient view, with each criteria the patient meets and does not meet' },
+          { src: 'Ethos_new/Ethos%20midfis%204.png', alt: 'Mid-fidelity Import Trial Patients upload page',
+            caption: 'A screen to upload data on patients that were admitted into trial, to help train Ethos’s LLMs' }
+        ]
+      },
+      hi: {
+        button: 'Switch to Mid-fis',
+        images: [
+          { src: 'Ethos_new/Ethos%20hifis%202.1.png', alt: 'High-fidelity protocol page with color-coded inclusion and exclusion criteria',
+            caption: 'Color coded each type of criteria for greater differentiation' },
+          { src: 'Ethos_new/Ethos%20hifis%203.png', alt: 'High-fidelity All Patients table with likelihood tags',
+            caption: 'Replaced top tabs with column filters so clinicians could filter patients by characteristics beyond eligibility likelihood.' },
+          { src: 'Ethos_new/Ethos%20hifis%204.png', alt: 'High-fidelity patient page showing 85% of eligibility criteria met',
+            caption: 'Included more tabs to hold more information about a patient, such as their history of labs/screenings and an AI summary of trial eligibility.' },
+          { src: 'Ethos_new/Ethos%20hifis%209.png', alt: 'High-fidelity Program Performance funnel and disqualifying criteria chart',
+            caption: 'Replaced the patient data upload screen with clinic performance metrics to better meet users’ needs.' }
+        ]
+      }
+    };
+
+    var mode = 'mid';
+    var $gallery = $('#gallery');
+    var $thumbs = $('#gallery-thumbs');
+    var $big = $('#gallery-big');
+    var $caption = $('#gallery-caption');
+    var $switch = $('#fidelity-switch');
+
+    // Preload every gallery image so switching and hovering feel instant
+    $.each(GALLERIES, function (_, g) {
+      $.each(g.images, function (_, img) {
+        img.el = new Image();
+        img.el.onload = function () { reserveCaptionSpace(); };
+        img.el.src = img.src;
+      });
+    });
+    var $stage = $('.gallery__stage');
+
+    function project(index) {
+      var img = GALLERIES[mode].images[index];
+      $big.attr({ src: img.src, alt: img.alt });
+      $caption.text(img.caption);   // each image has its own caption
+      $thumbs.find('.thumb').removeClass('is-active').attr('aria-pressed', 'false')
+        .eq(index).addClass('is-active').attr('aria-pressed', 'true');
+    }
+
+    function render() {
+      var g = GALLERIES[mode];
+      $thumbs.empty();
+      $.each(g.images, function (i, img) {
+        $('<li>').append(
+          $('<button type="button" class="thumb" aria-pressed="false">')
+            .attr('aria-label', 'Show larger: ' + img.alt)
+            .data('index', i)
+            .append($('<img>').attr({ src: img.src, alt: '' }))
+        ).appendTo($thumbs);
+      });
+      $switch.text(g.button).attr('aria-pressed', mode === 'hi' ? 'true' : 'false');
+      project(0);   // first image shows large to start
+      reserveCaptionSpace();
+    }
+
+    // Images and captions have different heights. The caption always sits
+    // 10px under the enlarged image, and the stage keeps room for the tallest
+    // image + caption in this mode so the gallery doesn't jump while hovering.
+    function reserveCaptionSpace() {
+      if (!$caption.length) return;
+      var current = $caption.text();
+      var width = $big.outerWidth();
+      var tallestCaption = 0, tallestImage = 0;
+      $.each(GALLERIES[mode].images, function (_, img) {
+        $caption.text(img.caption);
+        tallestCaption = Math.max(tallestCaption, $caption.outerHeight());
+        if (img.el && img.el.naturalWidth) {
+          tallestImage = Math.max(tallestImage, width * img.el.naturalHeight / img.el.naturalWidth);
+        }
+      });
+      $caption.text(current);
+      $stage.css('min-height', Math.ceil(tallestImage + 10 + tallestCaption) + 'px');
+    }
+    $(window).on('resize', reserveCaptionSpace);
+
+    // Hover (desktop), focus (keyboard) or tap (phone) projects the image.
+    // The last one stays up after the mouse leaves.
+    $thumbs.on('mouseenter focus click', '.thumb', function () {
+      project($(this).data('index'));
+    });
+
+    $switch.on('click', function () {
+      mode = (mode === 'mid') ? 'hi' : 'mid';
+      if (reduceMotion) { render(); return; }
+      $gallery.addClass('is-fading');
+      setTimeout(function () {
+        render();
+        $gallery.removeClass('is-fading');
+      }, 180);
+    });
+
+    render();
+  });
+  </script>
+</body>
+</html>

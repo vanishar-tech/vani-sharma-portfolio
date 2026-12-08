@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vani Sharma | Designer</title>
+
+  <!-- Fonts, colors, nav, tags and footer shared with every page -->
+  <link rel="stylesheet" href="../shared/shared.css">
+
+  <style>
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      max-width: 1208px;
+      height: 557px;
+      margin: 48px auto 0;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .hero__header {
+      position: absolute;
+      top: 111px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(883px, calc(100% - 40px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .hero__name {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 100px);
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .hero__phonetic,
+    .hero__hint {
+      margin: 0;
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .hero__intro {
+      margin: 0;
+      font-size: clamp(18px, 2.4vw, 30px);
+      line-height: 1.2;
+    }
+
+    .cloud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      will-change: transform, translate;
+      -webkit-user-drag: none;
+      pointer-events: auto;
+      animation: cloud-hover 1.25s ease-in-out infinite alternate;
+    }
+
+    .cloud--lg { width: 128px; height: 54px; }
+    .cloud--sm { width: 84px;  height: 35px; }
+
+    .cloud:nth-of-type(even) { animation-delay: 0.25s; }
+
+    @keyframes cloud-hover {
+      from { translate: 0 0; }
+      to { translate: 0 -5px; }
+    }
+
+    /* While dispersing, clouds glide to the edges */
+    .hero.is-dispersing .cloud {
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* After dispersing, clouds can be grabbed and tossed */
+    .hero.is-dispersed .cloud {
+      cursor: grab;
+      touch-action: none;
+    }
+    .hero.is-dispersed .cloud.is-dragging { cursor: grabbing; }
+
+    /* ---------- Project cards ---------- */
+    .work {
+      max-width: var(--page-max);
+      margin: 43px auto 0;
+      padding: 0 25px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 36px;
+      row-gap: 44px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px 33px 31px;
+      border-radius: var(--card-radius);
+      color: #fff;
+      text-decoration: none;
+      overflow: hidden;
+      transform: scale(1);
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: scale(1.03);
+      outline: none;
+    }
+
+    .card--purple { background: var(--grad-purple); }
+    .card--black  { background: #000; }
+    .card--blue   { background: var(--grad-blue); }
+    .card--green  { background: var(--green); }
+
+    .card__media {
+      aspect-ratio: 527 / 323;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+
+    .card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* WASH-Connect: two phone screens side by side on the gradient */
+    .card__media--phones {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18.7%;
+    }
+
+    .card__media--phones img {
+      width: 28%;
+      height: auto;
+      aspect-ratio: 148 / 322;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card__title {
+      margin: 13px 0 0;
+      font-size: 17.9px;
+      font-weight: 700;
+      line-height: normal;
+    }
+
+    .card__desc {
+      margin: 5px 0 0;
+      font-size: 17.9px;
+      line-height: normal;
+    }
+
+    /* ---------- Responsive (homepage only) ---------- */
+    @media (max-width: 700px) {
+      .hero { height: 520px; margin-top: 24px; }
+      .hero__header { top: 70px; }
+      .work {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        row-gap: 28px;
+      }
+      .card { padding: 20px 20px 24px; }
+      .card__title, .card__desc { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .hero.is-dispersing .cloud { transition: none; }
+      .cloud { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Nav: buttons with placeholder targets (set data-href later) ===== -->
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-btn nav__logo" data-href="#">VANI SHARMA</button>
+    <div class="nav__links">
+      <button type="button" class="nav-btn" data-href="homepage/index.html">About</button>
+      <button type="button" class="nav-btn" data-href="#">Work</button>
+      <button type="button" class="nav-btn" data-href="#">Sandbox</button>
+    </div>
+    <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
+  </nav>
+
+  <main>
+    <!-- ===== Hero ("hero" frame) ===== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__header">
+        <h1 class="hero__name">Vani Sharma</h1>
+        <p class="hero__phonetic">[vaw-knee sh-are-muh]</p>
+        <p class="hero__hint">Tap anywhere to clear the clouds, or give them a toss</p>
+        <p class="hero__intro">I am a designer who studies people and their behavior to inform purposeful product design and engaging marketing strategy.</p>
+      </div>
+
+      <!-- Clouds: data-x / data-y are their positions in the 1208×557 Figma hero frame -->
+      <img class="cloud cloud--lg" src="assets/cloud-large.svg" alt="" draggable="false" data-x="283" data-y="336">
+      <img class="cloud cloud--lg" src="assets/cloud-large.svg" alt="" draggable="false" data-x="283" data-y="336">
+      <img class="cloud cloud--lg" src="assets/cloud-large.svg" alt="" draggable="false" data-x="872" data-y="111">
+      <img class="cloud cloud--lg" src="assets/cloud-large.svg" alt="" draggable="false" data-x="852" data-y="336">
+      <img class="cloud cloud--sm" src="assets/cloud-small.svg" alt="" draggable="false" data-x="927" data-y="363">
+      <img class="cloud cloud--sm" src="assets/cloud-small.svg" alt="" draggable="false" data-x="279" data-y="190">
+      <img class="cloud cloud--sm" src="assets/cloud-small.svg" alt="" draggable="false" data-x="916" data-y="147">
+    </section>
+
+    <!-- ===== Project cards (placeholder hrefs, set later) ===== -->
+    <section class="work" aria-label="Projects">
+
+      <a class="card card--purple" href="#">
+        <div class="card__media">
+          <img src="assets/ethos-dashboard.png" alt="Ethos clinical dashboard showing a list of patients">
+        </div>
+        <ul class="card__tags">
+          <li class="tag">UI/UX</li>
+          <li class="tag">WIREFRAMING</li>
+          <li class="tag">CASE STUDY</li>
+        </ul>
+        <h2 class="card__title">Ethos</h2>
+        <p class="card__desc">Prototyping a clinical dashboard for research clinics to organize patient recruitment for trial</p>
+      </a>
+
+      <a class="card card--black" href="#">
+        <div class="card__media">
+          <img src="assets/memorylook.png" alt="MEMORYLOOK cafe website homepage">
+        </div>
+        <ul class="card__tags">
+          <li class="tag">UI DESIGN</li>
+          <li class="tag">BRAND DESIGN</li>
+          <li class="tag">WEBSITE REDESIGN</li>
+        </ul>
+        <h2 class="card__title">MEMORYLOOK Cafe &amp; Eyewear</h2>
+        <p class="card__desc">Redesigning this Koreatown cafe’s website to align with their brand identity</p>
+      </a>
+
+      <a class="card card--blue" href="#">
+        <div class="card__media card__media--phones">
+          <img src="assets/wash-connect-1.png" alt="WASH Connect app splash screen">
+          <img src="assets/wash-connect-2.png" alt="WASH Connect past cycles screen">
+        </div>
+        <ul class="card__tags">
+          <li class="tag">UI/UX</li>
+          <li class="tag">USER INTERVIEWS</li>
+          <li class="tag">APP REDESIGN</li>
+        </ul>
+        <h2 class="card__title">WASH-Connect</h2>
+        <p class="card__desc">Identifying user pain points to inform recommended user interface adjustments</p>
+      </a>
+
+      <a class="card card--purple" href="#">
+        <div class="card__media">
+          <img src="assets/ethos-navigation.png" alt="Ethos platform alerts view with quick actions">
+        </div>
+        <ul class="card__tags">
+          <li class="tag">UI/UX</li>
+          <li class="tag">USABILITY TESTING</li>
+          <li class="tag">CASE STUDY</li>
+        </ul>
+        <h2 class="card__title">Ethos</h2>
+        <p class="card__desc">Ensuring quick and clear navigation of this AI-enabled healthcare platform</p>
+      </a>
+
+      <a class="card card--green" href="#">
+        <div class="card__media">
+          <img src="assets/food-access-la.png" alt="Interactive map of Los Angeles with money flow filters">
+        </div>
+        <ul class="card__tags">
+          <li class="tag">UI/UX</li>
+          <li class="tag">USER FLOWS</li>
+          <li class="tag">INTERACTIVE MAP</li>
+        </ul>
+        <h2 class="card__title">Food Access Los Angeles</h2>
+        <p class="card__desc">Visualizing how money flows from LA-based farmer’s markets to CA farmers through an interactive map</p>
+      </a>
+
+    </section>
+  </main>
+
+  <!-- ===== Footer (placeholder links) ===== -->
+  <footer class="footer">
+    <p class="footer__name">Vani Sharma</p>
+    <div class="footer__col">
+      <a href="#">About</a>
+      <a href="#">UI/UX</a>
+      <a href="#">Sandbox</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Let’s Connect!</p>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:vanishar@usc.edu">vanishar@usc.edu</a>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+  $(function () {
+
+    /* ---------- Nav buttons: go to data-href once it's set ---------- */
+    $('.nav-btn').on('click', function () {
+      var href = $(this).data('href');
+      if (href && href !== '#') window.location.href = href;
+    });
+
+    /* ---------- Clouds ---------- */
+    var FIGMA_W = 1208, FIGMA_H = 557;   // size of the "hero" frame in Figma
+    var EDGE_PAD = 6;                    // gap between a dispersed cloud and the hero edge
+    var FRICTION = 0.985;                // per-frame velocity decay while tossed
+    var BOUNCE = 0.6;                    // energy kept when hitting an edge
+    var MAX_SPEED = 2.5;                 // px per ms
+
+    var $hero = $('#hero');
+    var dispersed = false;
+    var clouds = $hero.find('.cloud').map(function () {
+      var $el = $(this);
+      return {
+        $el: $el,
+        el: this,
+        w: $el.outerWidth(),
+        h: $el.outerHeight(),
+        fx: +$el.data('x'),   // Figma x/y
+        fy: +$el.data('y'),
+        x: 0, y: 0, vx: 0, vy: 0,
+        dragging: false
+      };
+    }).get();
+
+    function heroSize() {
+      return { w: $hero.innerWidth(), h: $hero.innerHeight() };
+    }
+
+    function place(c) {
+      c.el.style.transform = 'translate3d(' + c.x + 'px,' + c.y + 'px,0)';
+    }
+
+    function clamp(c) {
+      var s = heroSize();
+      c.x = Math.max(0, Math.min(s.w - c.w, c.x));
+      c.y = Math.max(0, Math.min(s.h - c.h, c.y));
+    }
+
+    // Start positions: keep each cloud's spot relative to the centered header,
+    // so they sit over the same words as in Figma at any screen width.
+    function layoutStart() {
+      var s = heroSize();
+      var offsetX = (s.w - FIGMA_W) / 2;
+      $.each(clouds, function (_, c) {
+        c.x = c.fx + offsetX;
+        c.y = c.fy;
+        if (s.w < 700) {
+          // On small screens, scale positions to the hero instead
+          c.x = (c.fx / FIGMA_W) * s.w - c.w / 2;
+          c.y = (c.fy / FIGMA_H) * s.h;
+        }
+        clamp(c);
+        place(c);
+      });
+    }
+
+    layoutStart();
+    $(window).on('resize', function () {
+      if (!dispersed) layoutStart();
+      else $.each(clouds, function (_, c) { clamp(c); place(c); });
+    });
+
+    // Send each cloud outward from the hero's center until it touches an edge
+    function disperse() {
+      dispersed = true;
+      var s = heroSize();
+      var cx = s.w / 2, cy = s.h / 2;
+
+      $hero.addClass('is-dispersing');
+
+      $.each(clouds, function (i, c) {
+        var dx = (c.x + c.w / 2) - cx;
+        var dy = (c.y + c.h / 2) - cy;
+        // Spread clouds that start in the same spot (the stacked pair)
+        var angle = Math.atan2(dy, dx) + (i % 2 ? 0.35 : -0.35) * Math.random();
+        dx = Math.cos(angle); dy = Math.sin(angle);
+
+        // Ray from center to the box the cloud's center can occupy
+        var halfW = s.w / 2 - c.w / 2 - EDGE_PAD;
+        var halfH = s.h / 2 - c.h / 2 - EDGE_PAD;
+        var t = Math.min(
+          dx !== 0 ? halfW / Math.abs(dx) : Infinity,
+          dy !== 0 ? halfH / Math.abs(dy) : Infinity
+        );
+        c.x = cx + dx * t - c.w / 2;
+        c.y = cy + dy * t - c.h / 2;
+        clamp(c);
+        place(c);
+      });
+
+      setTimeout(function () {
+        $hero.removeClass('is-dispersing').addClass('is-dispersed');
+      }, 1150);
+    }
+
+    // Only clicks inside the hero disperse the clouds
+    $hero.on('pointerdown', function (e) {
+      if (!dispersed && e.button === 0) disperse();
+    });
+
+    /* ---------- Drag & toss (after dispersing) ---------- */
+    var active = null;
+    var history = [];   // recent pointer samples for release velocity
+
+    $hero.on('pointerdown', '.cloud', function (e) {
+      if (!$hero.hasClass('is-dispersed')) return;
+      e.preventDefault();
+      var c = clouds[$hero.find('.cloud').index(this)];
+      var off = $hero.offset();
+      active = c;
+      c.dragging = true;
+      c.vx = c.vy = 0;
+      c.grabX = e.pageX - off.left - c.x;
+      c.grabY = e.pageY - off.top - c.y;
+      history = [{ x: e.pageX, y: e.pageY, t: performance.now() }];
+      c.$el.addClass('is-dragging').appendTo($hero);   // bring to front
+      this.setPointerCapture && this.setPointerCapture(e.originalEvent.pointerId);
+    });
+
+    $(document).on('pointermove', function (e) {
+      if (!active) return;
+      var off = $hero.offset();
+      active.x = e.pageX - off.left - active.grabX;
+      active.y = e.pageY - off.top - active.grabY;
+      clamp(active);
+      place(active);
+      history.push({ x: e.pageX, y: e.pageY, t: performance.now() });
+      if (history.length > 6) history.shift();
+    });
+
+    $(document).on('pointerup pointercancel', function () {
+      if (!active) return;
+      var c = active;
+      active = null;
+      c.dragging = false;
+      c.$el.removeClass('is-dragging');
+
+      // Velocity from the last ~100ms of movement
+      var now = performance.now();
+      var recent = history.filter(function (p) { return now - p.t < 100; });
+      if (recent.length >= 2) {
+        var a = recent[0], b = recent[recent.length - 1];
+        var dt = Math.max(b.t - a.t, 1);
+        c.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, (b.x - a.x) / dt));
+        c.vy = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, (b.y - a.y) / dt));
+      }
+      startLoop();
+    });
+
+    var running = false, last = 0;
+    function startLoop() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(step);
+    }
+
+    function step(now) {
+      var dt = Math.min(now - last, 32);
+      last = now;
+      var s = heroSize();
+      var moving = false;
+
+      $.each(clouds, function (_, c) {
+        if (c.dragging || (c.vx === 0 && c.vy === 0)) return;
+
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+
+        // Bounce off the hero edges
+        if (c.x < 0)           { c.x = 0;           c.vx = Math.abs(c.vx) * BOUNCE; }
+        if (c.x > s.w - c.w)   { c.x = s.w - c.w;   c.vx = -Math.abs(c.vx) * BOUNCE; }
+        if (c.y < 0)           { c.y = 0;           c.vy = Math.abs(c.vy) * BOUNCE; }
+        if (c.y > s.h - c.h)   { c.y = s.h - c.h;   c.vy = -Math.abs(c.vy) * BOUNCE; }
+
+        var decay = Math.pow(FRICTION, dt / 16.67);
+        c.vx *= decay;
+        c.vy *= decay;
+        if (Math.abs(c.vx) < 0.005 && Math.abs(c.vy) < 0.005) { c.vx = c.vy = 0; }
+        else moving = true;
+
+        place(c);
+      });
+
+      if (moving) requestAnimationFrame(step);
+      else running = false;
+    }
+  });
+  </script>
+</body>
+</html>
