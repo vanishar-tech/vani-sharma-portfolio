@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About page of Vani Sharma's personal portfolio website which
+    includes Vani's personal and career interests, as well as the logos of the design tools she's 
+    proficient in.">
+
+    <title> About | Vani Sharma</title>
+    <link rel="stylesheet" href="shared.css">
+
+    <style>
+
+        #header {
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
+            margin-right: auto;
+            margin-left: auto;
+            width: 1200px;
+            height: 600px;
+
+            /* background-color: green; */
+            margin-top: 100px;
+            gap: 80px;
+        }
+
+        #vani-image {
+            width: 40%;
+            height: auto;
+            background-image: url("about_imgs/about-image.png");
+            background-size: cover;
+            background-position: center;
+
+        }
+
+        #about-content {
+            display: flex;
+            justify-content: left;
+            flex-direction: column;
+            width: 60%;
+
+            /* background-color: pink; */
+        }
+
+        #tool-logos {
+            width: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            margin: 50px;
+            gap: 100px;
+
+            /* background-color: purple; */
+        }
+
+        .logo {
+            width: 70px;
+            transition: transform 0.3s ease;
+
+        }
+
+        .logo:hover {
+            transform: scale(1.25) rotate(-10deg);
+
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-btn nav__logo" data-href="index.html">VANI SHARMA</button>
+    <div class="nav__links">
+      <button type="button" class="nav-btn" data-href="about.html">About</button>
+      <button type="button" class="nav-btn" data-href="index.html#work">Work</button>
+      <!-- <button type="button" class="nav-btn" data-href="#">Sandbox</button> -->
+    </div>
+    <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
+  </nav>
+    <div id="header">
+        <div id="vani-image" class="rounded">
+        </div>
+
+        <div id="about-content">
+            <h2>Hi, I'm Vani!</h2>
+            <p>I'm an aspiring UI/UX designer and a <strong>sophomore studying Cognitive Science at the 
+                University of Southern California</strong>. But also just a girl who loves being creative!
+            </p>
+            <p>
+                When I'm not fiddling in Figma, <strong>I'm probably being creative elsewhere</strong>, whether that's 
+                trying a new recipe I found on Instagram Reels or crocheting with my grandma. 
+            </p>
+            <p>
+                I've enjoyed <strong>non-prototypical creative outlets</strong> such as these since I was younger, 
+                which informed my career interest in UI/UX design. Recently, I've been exploring
+                UI/UX by <strong>designing an AI-powered clinical dashboard</strong>, an <strong>interactive map</strong> to visualize
+                money flow from farmers to consumers, and a <strong>website redesign</strong> for a local cafe. 
+            </p>
+            <p>
+                I'm excited to show you all these projects! Have fun taking a look around! 
+                If any project catches your eye, I'd be happy to chat about it, or anything at all!
+            </p>
+
+            <div id="tool-logos">
+                <img src="about_imgs/figma.webp" class="logo" alt="Figma Logo">
+                <img src="about_imgs/illustrator.webp" class="logo" alt="Adobe Illustrator Logo">
+                <img src="about_imgs/vs-code.webp" class="logo" alt="Visual Studio Code Logo">
+                <img src="about_imgs/premiere-pro.webp" class="logo" alt="Adobe Premiere Pro Logo">
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- ===== Footer (placeholder links) ===== -->
+  <footer class="footer">
+    <p class="footer__name">Vani Sharma</p>
+    <div class="footer__col">
+      <a href="about.html">About</a>
+      <a href="index.html#work" class="js-scroll">Work</a>
+      <!-- <a href="#">Sandbox</a> -->
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Let’s Connect!</p>
+      <a href="https://www.linkedin.com/in/vani-sharma-926738290" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:vanishar@usc.edu">vanishar@usc.edu</a>
+    </div>
+  </footer>
+
+
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+  $(function () {
+    /* ---------- Nav buttons: go to data-href once it's set ---------- */
+    $('.nav-btn').on('click', function () {
+      var href = $(this).data('href');
+      if (href && href !== '#') window.location.href = href;
+    });
+  });
+  </script>
+</body>
+</html>

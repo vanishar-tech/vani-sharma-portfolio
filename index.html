@@ -198,9 +198,9 @@
   <nav class="nav" aria-label="Main">
     <button type="button" class="nav-btn nav__logo" data-href="#top">VANI SHARMA</button>
     <div class="nav__links">
-      <button type="button" class="nav-btn" data-href="index.html">About</button>
+      <button type="button" class="nav-btn" data-href="about.html">About</button>
       <button type="button" class="nav-btn" data-href="#work">Work</button>
-      <button type="button" class="nav-btn" data-href="#">Sandbox</button>
+      <!-- <button type="button" class="nav-btn" data-href="#">Sandbox</button> -->
     </div>
     <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
   </nav>
@@ -241,7 +241,7 @@
         <p class="card__desc">Prototyping a clinical dashboard for research clinics to organize patient recruitment for trial</p>
       </a>
 
-      <a class="card card--black" href="#">
+      <a class="card card--black" href="coming_soon.html">
         <div class="card__media">
           <img src="assets/memorylook.png" alt="MEMORYLOOK cafe website homepage">
         </div>
@@ -254,7 +254,7 @@
         <p class="card__desc">Redesigning this Koreatown cafe’s website to align with their brand identity</p>
       </a>
 
-      <a class="card card--blue" href="#">
+      <a class="card card--blue" href="coming_soon.html">
         <div class="card__media card__media--phones">
           <img src="assets/wash-connect-1.png" alt="WASH Connect app splash screen">
           <img src="assets/wash-connect-2.png" alt="WASH Connect past cycles screen">
@@ -281,7 +281,7 @@
         <p class="card__desc">Ensuring quick and clear navigation of this AI-enabled healthcare platform</p>
       </a>
 
-      <a class="card card--green" href="#">
+      <a class="card card--green" href="coming_soon.html">
         <div class="card__media">
           <img src="assets/food-access-la.png" alt="Interactive map of Los Angeles with money flow filters">
         </div>
@@ -301,13 +301,13 @@
   <footer class="footer">
     <p class="footer__name">Vani Sharma</p>
     <div class="footer__col">
-      <a href="#">About</a>
-      <a href="#work" class="js-scroll">UI/UX</a>
-      <a href="#">Sandbox</a>
+      <a href="about.html">About</a>
+      <a href="#work" class="js-scroll">Work</a>
+      <!-- <a href="#">Sandbox</a> -->
     </div>
     <div class="footer__col">
       <p class="footer__heading">Let’s Connect!</p>
-      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/vani-sharma-926738290" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:vanishar@usc.edu">vanishar@usc.edu</a>
     </div>
   </footer>
@@ -337,7 +337,7 @@
       else window.location.href = href;
     });
 
-    /* Footer "UI/UX" scrolls to the project cards too */
+    /* Footer "Work" scrolls to the project cards too */
     $('.js-scroll').on('click', function (e) {
       e.preventDefault();
       scrollToSpot($(this).attr('href'));

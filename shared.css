@@ -126,7 +126,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: center;
   gap: clamp(40px, 19vw, 246px);
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .footer__name {

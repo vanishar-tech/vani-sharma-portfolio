@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming Soon | Vani Sharma</title>
+
+  <!-- Fonts, colors and nav shared with every page -->
+  <link rel="stylesheet" href="shared.css">
+
+  <style>
+    /* =========================================================
+       Coming soon page — from the Figma frame "Coming soon"
+       ========================================================= */
+
+    html, body { height: 100%; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .nav { width: 100%; }   /* body is a flex column here, so stretch the nav */
+
+    /* ---------- Message (centered on the screen) ---------- */
+    .soon {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 80px;
+      color: rgba(0, 0, 0, 0.8);       /* the Figma frame is at 80% opacity */
+      text-align: center;
+    }
+
+    .soon__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: min(700px, 100%);
+    }
+
+    .soon__title {
+      margin: 0;
+      font-size: clamp(40px, 7vw, 70px);
+      font-weight: 400;
+      line-height: normal;
+      white-space: nowrap;
+    }
+
+    .soon__text {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 4vw, 52px);
+      /* font-size: clamp(18px, 2.4vw, 30px); */
+      line-height: normal;
+    }
+
+    .soon__text p { margin: 0; 
+        font-size: 20px;
+    }
+
+    /* ---------- View Case Study button ---------- */
+    .cta {
+      display: inline-block;
+      background: var(--pink-btn);
+      border: 2px solid var(--pink-btn);
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: clamp(16px, 1.6vw, 20px);
+      line-height: normal;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s ease-in;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    /* ---------- Clouds (float up and down; drag and toss anywhere) ---------- */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;   /* only the clouds themselves catch the mouse */
+      z-index: 5;
+    }
+
+    .cloud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: auto;
+      opacity: 1;
+      pointer-events: none;   /* the see-through box around the cloud ignores the mouse... */
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform, translate;
+      visibility: hidden;   /* shown once placed */
+      animation: cloud-hover 1.25s ease-in-out infinite alternate;
+    }
+
+    .cloud path {             /* ...only the pink shape can be grabbed */
+      pointer-events: visiblePainted;
+      cursor: grab;
+    }
+
+    .cloud.is-placed { visibility: visible; }
+    .cloud.is-dragging path { cursor: grabbing; }
+    .cloud:nth-of-type(even) { animation-delay: 0.25s; }
+
+    @keyframes cloud-hover {
+      from { translate: 0 0; }
+      to   { translate: 0 -5px; }
+    }
+
+    @media (max-width: 700px) {
+      .soon { padding: 32px 16px 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+      .cloud { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Nav (same as the other pages) ===== -->
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-btn nav__logo" data-href="index.html">VANI SHARMA</button>
+    <div class="nav__links">
+      <button type="button" class="nav-btn" data-href="about.html">About</button>
+      <button type="button" class="nav-btn" data-href="index.html#work">Work</button>
+      <!-- <button type="button" class="nav-btn" data-href="#">Sandbox</button> -->
+    </div>
+    <button type="button" class="nav-btn nav__contact" data-href="#">Contact</button>
+  </nav>
+
+  <!-- ===== Message ===== -->
+  <main class="soon">
+    <div class="soon__inner">
+      <h1 class="soon__title" id="soon-title">Coming Soon</h1>
+      <div class="soon__text">
+        <p>I'm grateful you're interested! I'm probably busy crocheting, playing soccer, or designing right now but my work will be here soon!</p>
+        <p>In the meantime, check out my work as a <strong>Marketing and Design Intern for the healthcare startup, Ethos</strong>:</p>
+      </div>
+      <a class="cta" href="Case_studies/ethos_new.html">View Case Study</a>
+    </div>
+  </main>
+
+  <!-- ===== Clouds =====
+       The cloud shapes are written right into the page (same shapes as
+       assets/cloud-large.svg and cloud-small.svg) so only the pink shape
+       itself can be grabbed, not the see-through box around it.
+
+       data-x / data-y: where each cloud sits in Figma, measured from the
+       top-left of the "Coming Soon" title (which is 443 × 85 there). -->
+  <div class="sky" id="sky" aria-hidden="true">
+    <svg class="cloud" viewBox="0 0 128 54" width="128" height="54" data-w="128" data-x="-110" data-y="-11"><path d="M16.6556 28.9417C5.54644 29.9491 -2.56567 39.7709 0.749288 52.1112C10.5961 54.6296 113.103 54.6296 128 52.1112C128 52.1112 122.698 20.8828 103.257 28.9417C92.9051 -15.886 56.8002 -0.523716 54.2754 20.8828C32.8145 -0.523727 15.6457 20.1273 16.6556 28.9417Z" fill="#F4BFBF"/></svg>
+    <svg class="cloud" viewBox="0 0 128 54" width="128" height="54" data-w="128" data-x="420" data-y="31"><path d="M16.6556 28.9417C5.54644 29.9491 -2.56567 39.7709 0.749288 52.1112C10.5961 54.6296 113.103 54.6296 128 52.1112C128 52.1112 122.698 20.8828 103.257 28.9417C92.9051 -15.886 56.8002 -0.523716 54.2754 20.8828C32.8145 -0.523727 15.6457 20.1273 16.6556 28.9417Z" fill="#F4BFBF"/></svg>
+    <svg class="cloud" viewBox="0 0 84 35" width="84" height="35" data-w="73" data-x="497" data-y="55"><path d="M10.9303 18.7585C3.63985 19.4114 -1.68372 25.7774 0.49172 33.7757C6.95368 35.4081 74.2239 35.4081 84 33.7757C84 33.7757 80.5205 13.5351 67.7623 18.7585C60.969 -10.2965 37.2751 -0.339446 35.6182 13.5351C21.5345 -0.339453 10.2675 13.0454 10.9303 18.7585Z" fill="#EEAFAF"/></svg>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+  $(function () {
+
+    /* ---------- Nav buttons: go to data-href once it's set ---------- */
+    $('.nav-btn').on('click', function () {
+      var href = $(this).data('href');
+      if (href && href !== '#') window.location.href = href;
+    });
+
+    /* ---------- Clouds ---------- */
+    var TITLE_W = 443, TITLE_H = 85;   // size of the "Coming Soon" title in Figma
+    var FRICTION = 0.985;              // per-frame velocity decay while tossed
+    var BOUNCE = 0.6;                  // energy kept when hitting a screen edge
+    var MAX_SPEED = 2.5;               // px per ms
+
+    var $title = $('#soon-title');
+    var touched = false;               // once a cloud is moved, stop re-centering them
+
+    var clouds = $('#sky .cloud').map(function () {
+      var $el = $(this);
+      return {
+        $el: $el, el: this,
+        baseW: +$el.data('w'),
+        fx: +$el.data('x'), fy: +$el.data('y'),
+        w: 0, h: 0, x: 0, y: 0, vx: 0, vy: 0,
+        dragging: false
+      };
+    }).get();
+
+    function screenSize() {
+      return { w: document.documentElement.clientWidth, h: window.innerHeight };
+    }
+
+    function place(c) {
+      c.el.style.transform = 'translate3d(' + c.x + 'px,' + c.y + 'px,0)';
+    }
+
+    function clamp(c) {
+      var s = screenSize();
+      c.x = Math.max(0, Math.min(s.w - c.w, c.x));
+      c.y = Math.max(0, Math.min(s.h - c.h, c.y));
+    }
+
+    // Start positions: tucked around the title like in Figma, scaled with it
+    function layoutStart() {
+      var t = $title[0].getBoundingClientRect();
+      var sx = t.width / TITLE_W;
+      var sy = t.height / TITLE_H;
+      var size = Math.max(0.6, Math.min(1, sx));   // shrink clouds a bit on phones
+      $.each(clouds, function (_, c) {
+        c.w = c.baseW * size;
+        c.$el.css('width', c.w + 'px');
+        c.h = c.el.getBoundingClientRect().height;
+        c.x = t.left + c.fx * sx;
+        c.y = t.top + c.fy * sy;
+        clamp(c);
+        place(c);
+        c.$el.addClass('is-placed');
+      });
+    }
+
+    function relayout() {
+      if (!touched) layoutStart();
+      else $.each(clouds, function (_, c) { clamp(c); place(c); });
+    }
+
+    layoutStart();
+    $(window).on('load resize', relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    $(window).on('scroll', function () { if (!touched) layoutStart(); });
+
+    /* ---------- Drag & toss ---------- */
+    var active = null;
+    var samples = [];   // recent pointer positions, for the throw speed
+
+    $('#sky').on('pointerdown', '.cloud', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      touched = true;
+      var c = clouds[$('#sky .cloud').index(this)];
+      active = c;
+      c.dragging = true;
+      c.vx = c.vy = 0;
+      c.grabX = e.clientX - c.x;
+      c.grabY = e.clientY - c.y;
+      samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+      c.$el.addClass('is-dragging').appendTo('#sky');   // bring to front
+      this.setPointerCapture && this.setPointerCapture(e.originalEvent.pointerId);
+    });
+
+    $(document).on('pointermove', function (e) {
+      if (!active) return;
+      active.x = e.clientX - active.grabX;
+      active.y = e.clientY - active.grabY;
+      clamp(active);
+      place(active);
+      samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (samples.length > 6) samples.shift();
+    });
+
+    $(document).on('pointerup pointercancel', function () {
+      if (!active) return;
+      var c = active;
+      active = null;
+      c.dragging = false;
+      c.$el.removeClass('is-dragging');
+
+      // Throw speed from the last ~100ms of movement
+      var now = performance.now();
+      var recent = samples.filter(function (p) { return now - p.t < 100; });
+      if (recent.length >= 2) {
+        var a = recent[0], b = recent[recent.length - 1];
+        var dt = Math.max(b.t - a.t, 1);
+        c.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, (b.x - a.x) / dt));
+        c.vy = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, (b.y - a.y) / dt));
+      }
+      startLoop();
+    });
+
+    var running = false, last = 0;
+    function startLoop() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(step);
+    }
+
+    function step(now) {
+      var dt = Math.min(now - last, 32);
+      last = now;
+      var s = screenSize();
+      var moving = false;
+
+      $.each(clouds, function (_, c) {
+        if (c.dragging || (c.vx === 0 && c.vy === 0)) return;
+
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+
+        // Bounce off the edges of the screen
+        if (c.x < 0)         { c.x = 0;         c.vx = Math.abs(c.vx) * BOUNCE; }
+        if (c.x > s.w - c.w) { c.x = s.w - c.w; c.vx = -Math.abs(c.vx) * BOUNCE; }
+        if (c.y < 0)         { c.y = 0;         c.vy = Math.abs(c.vy) * BOUNCE; }
+        if (c.y > s.h - c.h) { c.y = s.h - c.h; c.vy = -Math.abs(c.vy) * BOUNCE; }
+
+        var decay = Math.pow(FRICTION, dt / 16.67);
+        c.vx *= decay;
+        c.vy *= decay;
+        if (Math.abs(c.vx) < 0.005 && Math.abs(c.vy) < 0.005) { c.vx = c.vy = 0; }
+        else moving = true;
+
+        place(c);
+      });
+
+      if (moving) requestAnimationFrame(step);
+      else running = false;
+    }
+  });
+  </script>
+</body>
+</html>
