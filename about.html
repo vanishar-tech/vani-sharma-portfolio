@@ -63,10 +63,68 @@
 
         }
 
-        .logo:hover {
+        .logo:hover,
+        .logo:active {   /* :active = tap on phones */
             transform: scale(1.25) rotate(-10deg);
+        }
 
+        /* ---------- Tablets & narrow laptops: fit the screen ---------- */
+        @media (max-width: 1240px) {
+            #header {
+                width: calc(100% - 40px);
+                height: auto;
+                min-height: 600px;
+                gap: 40px;
+            }
+            #tool-logos { gap: 40px; margin: 40px 0; height: auto; }
+        }
 
+        /* ---------- Phones (Figma frame "iPhone 18 Pro - 1") ---------- */
+        @media (max-width: 700px) {
+            #header {
+                flex-direction: column;
+                width: min(278px, 100% - 40px);
+                min-height: 0;
+                margin-top: 25px;
+                gap: 20px;
+            }
+
+            #vani-image {
+                width: 100%;
+                aspect-ratio: 278 / 345;   /* portrait crop, centered */
+            }
+
+            #about-content { width: 100%; }
+
+            #about-content h2 {
+                margin: 0 0 20px;
+                font-size: 30px;
+                font-weight: 700;
+                line-height: normal;
+            }
+
+            #about-content p {
+                margin: 0 0 24px;
+                font-size: 20px;
+                line-height: normal;
+            }
+            #about-content p:last-of-type { margin-bottom: 0; }
+
+            /* 2 x 2 grid: Figma, VS Code / Premiere Pro, Illustrator */
+            #tool-logos {
+                display: grid;
+                grid-template-columns: repeat(2, 54px);
+                justify-content: center;
+                align-items: center;
+                gap: 34px 53px;
+                height: auto;
+                margin: 36px 0 0;
+            }
+            .logo { width: 54px; }
+            .logo[src*="figma"]        { order: 1; }
+            .logo[src*="vs-code"]      { order: 2; }
+            .logo[src*="premiere-pro"] { order: 3; }
+            .logo[src*="illustrator"]  { order: 4; }
         }
 
     </style>
@@ -140,6 +198,7 @@
 
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="shared.js"></script>   <!-- phone menu button -->
   <script>
   $(function () {
     /* ---------- Nav buttons: go to data-href once it's set ---------- */

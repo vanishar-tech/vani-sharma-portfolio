@@ -160,18 +160,75 @@ a { color: inherit; }
   .footer__name { flex-basis: 100%; font-size: 40px; }
 }
 
+/* ---------- Phone menu (☰) — the button and panel are added by shared.js ---------- */
+.nav__menu-btn,
+.nav__panel { display: none; }
+
 @media (max-width: 700px) {
   .nav {
+    position: relative;
+    z-index: 100;
     grid-template-columns: 1fr auto;
-    row-gap: 12px;
-    padding: 16px 20px 0;
-    font-size: 10px;
+    padding: 16px 14px 0;
+    font-size: 12px;
   }
-  .nav__links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-    gap: 24px;
+
+  /* links move into the menu panel */
+  .nav__links,
+  .nav__contact { display: none; }
+
+  .nav__menu-btn {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
   }
+
+  .nav__menu-btn span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  /* ☰ turns into ✕ while open */
+  .nav.is-menu-open .nav__menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.is-menu-open .nav__menu-btn span:nth-child(2) { opacity: 0; }
+  .nav.is-menu-open .nav__menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav__panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+  }
+  .nav__panel[hidden] { display: none; }
+
+  .nav__panel-link {
+    text-align: left;
+    font-size: 20px;
+    line-height: 40px;
+  }
+
   .footer { padding: 32px 24px; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .nav__menu-btn span { transition: none; }
 }
